@@ -13,7 +13,7 @@ class CircleGeometry:
     def display(self):
         print(f"Radius:{self.radious}")
         print(f"Area:{self.area():.2f}")
-        print(f"Circumfrence:{self.circumference():.2f}")
+        print(f"Circumference:{self.circumference():.2f}")
 
 
 def main():
