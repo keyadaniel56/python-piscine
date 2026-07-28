@@ -45,6 +45,13 @@ class Arithmetic:
         print(f"Logical OR: {self.logical_or()}")
         print(f"Logical NOT: {self.logical_not()}")
 
-calc=Arithmetic(10,3)
 
+# Declare variables as required by the test
+a = 10
+b = 3
+
+# Create object
+calc = Arithmetic(a, b)
+
+# Display results
 calc.display()
