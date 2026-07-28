@@ -46,12 +46,15 @@ class Arithmetic:
         print(f"Logical NOT: {self.logical_not()}")
 
 
-# Declare variables as required by the test
+# Required variables
 a = 10
 b = 3
 
-# Create object
-calc = Arithmetic(a, b)
 
-# Display results
-calc.display()
+def main():
+    calc = Arithmetic(a, b)
+    calc.display()
+
+
+if __name__ == "__main__":
+    main()
