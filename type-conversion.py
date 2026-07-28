@@ -10,13 +10,13 @@ class TypeCOnversion:
     def float_to_int(self):
         return int(self.y)
     
-    def bool_to_int(self):
-        return int(self.z)
+    def to_bool(self):
+        return bool(self.z)
 
     def display(self):
         print(f"{self.int_to_string()} is now a string!")
         print(self.float_to_int())
-        print(self.bool_to_int())
+        print(self.to_bool())
     
     
 x=42
