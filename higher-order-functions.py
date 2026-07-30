@@ -1,21 +1,20 @@
-import math
-
-def min_max_avg(numbers):
-    return min(numbers), max(numbers), sum(numbers) / len(numbers)
-
-def circle_properties(r):
-    return math.pi * r ** 2, 2 * math.pi * r
-
-def sum_and_product(numbers):
-    product = 1
-    for number in numbers:
-        product *= number
-    return sum(numbers), product
+from functools import reduce
 
 def main():
-    print(min_max_avg([1, 5, 9, 3, 7]))
-    print(circle_properties(5))
-    print(sum_and_product([1, 2, 3, 4, 5]))
+    # Convert Celsius to Fahrenheit
+    celsius = [0, 20, 30, 100]
+    fahrenheit = list(map(lambda c: (c * 9 / 5) + 32, celsius))
+    print(fahrenheit)
+
+    # Extract even numbers
+    numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    even_numbers = list(filter(lambda x: x % 2 == 0, numbers))
+    print(even_numbers)
+
+    # Calculate product of all elements
+    values = [1, 2, 3, 4, 5]
+    product = reduce(lambda x, y: x * y, values)
+    print(product)
 
 if __name__ == "__main__":
     main()
