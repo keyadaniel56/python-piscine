@@ -1,5 +1,6 @@
 def main():
-    even_squares = [n ** 2 for n in range(2, 101, 2)]
-    print(even_squares)
+    return [n ** 2 for n in range(2, 101, 2)]
 
-main()
+
+if __name__ == "__main__":
+    print(main())
