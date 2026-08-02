@@ -6,13 +6,13 @@ def extract_emails(text):
     return re.findall(pattern, text)
 
 
-def find_dates(text):
+def extract_dates(text):
     pattern = r"\b\d{4}-\d{2}-\d{2}\b"
     return re.findall(pattern, text)
 
 
 def replace_word(text, old_word, new_word):
-    pattern = r"\b" + re.escape(old_word) + r"\b"
+    pattern = rf"\b{re.escape(old_word)}\b"
     return re.sub(pattern, new_word, text)
 
 
@@ -23,7 +23,7 @@ def main():
     )
 
     print(extract_emails(text))
-    print(find_dates(text))
+    print(extract_dates(text))
     print(replace_word("Java is great. Java is powerful.", "Java", "Python"))
 
 
