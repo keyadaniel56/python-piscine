@@ -24,7 +24,7 @@ def main():
 
     print(extract_emails(text))
     print(extract_dates(text))
-    print(replace_word("Java is great. Java is powerful.", "Java", "Python"))
+    print(replace_word("Java is awesome. Java is powerful.", "Java", "Python"))
 
 
 if __name__ == "__main__":
