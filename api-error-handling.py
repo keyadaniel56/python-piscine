@@ -6,6 +6,11 @@ urls = [
 ]
 
 
+def main():
+    for url in urls:
+        fetch_data(url)
+
+
 def fetch_data(url):
     try:
         response = requests.get(url, timeout=5)
@@ -26,5 +31,5 @@ def fetch_data(url):
         return None
 
 
-for url in urls:
-    fetch_data(url)
+if __name__ == "__main__":
+    main()
