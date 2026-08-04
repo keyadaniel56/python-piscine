@@ -11,14 +11,19 @@ def fetch_data(url):
         response = requests.get(url, timeout=5)
         response.raise_for_status()
         print("Success: Data fetched successfully")
+        return response.json()
     except requests.exceptions.HTTPError as e:
         print(f"HTTP Error: {e}")
+        return None
     except requests.exceptions.Timeout:
         print("Timeout Error: The request timed out")
+        return None
     except requests.exceptions.ConnectionError:
         print("Connection Error: Failed to connect to the server")
+        return None
     except requests.exceptions.RequestException as e:
         print(f"Error: {e}")
+        return None
 
 
 for url in urls:
