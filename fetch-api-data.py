@@ -1,3 +1,5 @@
+import json
+
 import requests
 
 
@@ -19,7 +21,7 @@ def fetch_post(post_id):
 def main():
     post = fetch_post(1)
     if post is not None:
-        print(post)
+        print(json.dumps(post, indent=2))
 
 
 if __name__ == "__main__":
