@@ -18,12 +18,22 @@ def fetch_user(user_id):
         return None
 
 
+def extract_user_info(data):
+    """Extract key user information from the API response."""
+    return {
+        "name": data["name"],
+        "email": data["email"],
+        "company": data["company"]["name"],
+    }
+
+
 def main():
     data = fetch_user(1)
     if data is not None:
-        print("User:", data["name"])
-        print("Email:", data["email"])
-        print("Company:", data["company"]["name"])
+        user_info = extract_user_info(data)
+        print("User:", user_info["name"])
+        print("Email:", user_info["email"])
+        print("Company:", user_info["company"])
 
 
 if __name__ == "__main__":
