@@ -5,7 +5,7 @@ def fetch_post(post_id):
     """Fetch a single post from JSONPlaceholder API."""
     url = f"https://jsonplaceholder.typicode.com/posts/{post_id}"
     try:
-        response = requests.get(url)
+        response = requests.get(url, timeout=10)
         if response.status_code == 200:
             return response.json()
         else:
