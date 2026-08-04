@@ -6,8 +6,11 @@ def fetch_post(post_id):
     url = f"https://jsonplaceholder.typicode.com/posts/{post_id}"
     try:
         response = requests.get(url)
-        response.raise_for_status()
-        return response.json()
+        if response.status_code == 200:
+            return response.json()
+        else:
+            print(f"Error: Received status code {response.status_code}")
+            return None
     except requests.exceptions.RequestException as e:
         print(f"Error fetching data: {e}")
         return None
