@@ -20,7 +20,10 @@ def fetch_user(user_id):
 
 def extract_user_info(data):
     """Extract key user information from the API response."""
-    return data["name"], data["email"], data["company"]["name"]
+    name = data.get("name", "N/A")
+    email = data.get("email", "N/A")
+    company = data.get("company", {}).get("name", "N/A")
+    return name, email, company
 
 
 def main():
