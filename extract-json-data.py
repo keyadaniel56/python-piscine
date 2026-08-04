@@ -8,11 +8,8 @@ def fetch_user(user_id):
     url = f"https://jsonplaceholder.typicode.com/users/{user_id}"
     try:
         response = requests.get(url, timeout=10)
-        if response.status_code == 200:
-            return response.json()
-        else:
-            print(f"Error: Received status code {response.status_code}")
-            return None
+        response.raise_for_status()
+        return response.json()
     except requests.exceptions.RequestException as e:
         print(f"Error fetching data: {e}")
         return None
