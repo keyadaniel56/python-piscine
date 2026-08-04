@@ -3,14 +3,14 @@ import json
 import requests
 
 
-def save_data(data, filename):
+def save_to_file(data, filename):
     """Save data to a JSON file."""
     with open(filename, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
     print(f"Data saved to: {filename}")
 
 
-def load_data(filename):
+def load_from_file(filename):
     """Load data from a JSON file."""
     with open(filename, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -32,8 +32,8 @@ def fetch_user(user_id):
 def main():
     data = fetch_user(1)
     if data is not None:
-        save_data(data, "api_data.json")
-        loaded = load_data("api_data.json")
+        save_to_file(data, "api_data.json")
+        loaded = load_from_file("api_data.json")
         if loaded is not None:
             print("User:", loaded["name"])
             print("Email:", loaded["email"])
